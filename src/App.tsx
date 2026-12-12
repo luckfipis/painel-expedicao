@@ -78,7 +78,7 @@ export function App() {
           </div>
           <BarraDeFiltros
             filtros={filtros}
-            contagem={contarSituacoes(pedidos, agora)}
+            contagem={contarSituacoes(filtrarPedidos(pedidos, { ...filtros, situacao: '' }, agora), agora)}
             aoMudar={mudarFiltros}
           />
           {encontrados.length > 0 ? (

@@ -57,3 +57,15 @@ it('continua de onde parou ao abrir de novo', async () => {
   render(<App />)
   expect(screen.getByText('14:35')).toBeInTheDocument()
 })
+
+it('os números das situações acompanham os outros filtros', async () => {
+  render(<App />)
+  await userEvent.click(screen.getByRole('button', { name: /Doca 2/ }))
+  const situacoes = within(screen.getByRole('group', { name: 'Situação' }))
+
+  expect(situacoes.getByRole('button', { name: 'No prazo 5' })).toBeInTheDocument()
+
+  await userEvent.click(situacoes.getByRole('button', { name: 'Em risco 1' }))
+  expect(linhas()).toHaveLength(1)
+  expect(situacoes.getByRole('button', { name: 'No prazo 5' })).toBeInTheDocument()
+})
